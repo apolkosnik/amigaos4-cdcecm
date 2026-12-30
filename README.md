@@ -11,7 +11,14 @@ tested. The driver takes the first unclaimed ECM adapter it finds, unless
 **Status:** version 0.1 works on a real Mac mini G4 under AmigaOS 4.1 with
 a Realtek RTL8153 adapter: ping, full 1500-byte frames and fragmented
 3000/8000-byte pings. Other ECM adapters are untested, so treat it as
-experimental.
+experimental. Version 0.2 copies packets through the native hook that
+Roadshow offers (`S2_SANA2HOOK`) instead of its 68k functions; tested on the
+same Mac mini and adapter chip: files identical both ways, 490 full packets a
+second (0.7 MB/s over USB 1.1) at 6 % of the processor, overload, fragments.
+
+An RTL8153 inside a USB hub can need more current than a port gives: on a
+PowerBook G4 the port switched itself off (a restart without the hub brings
+it back). Use a powered hub there.
 
 ## Building
 
